@@ -5,7 +5,7 @@ const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, header
 
 export default async (req) => {
   const store = getStore({ name: "abrija", consistency: "strong" });
-  const CODE = process.env.ADMIN_CODE || "abrijarent";
+  const CODE = process.env.ADMIN_CODE;
 
   if (req.method === "GET") {
     const img = new URL(req.url).searchParams.get("img");
@@ -18,7 +18,7 @@ export default async (req) => {
 
   let b;
   try { b = await req.json(); } catch { return json({ error: "Kërkesë e gabuar" }, 400); }
-  if (b.code !== CODE) return json({ error: "Kodi është gabim" }, 401);
+  if (!CODE || b.code !== CODE) return json({ error: "Kodi është gabim" }, 401);
   if (b.action === "login") return json({ ok: true });
   if (b.action === "upload") {
     const id = crypto.randomUUID();
