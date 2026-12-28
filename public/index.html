@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Rent Abrija | Makina me qera dhe taxi, Qerret Kavajë</title>
+<meta name="description" content="Makina me qera, taxi, ture turistike dhe dorëzime në aeroport. Qerret, Kavajë, përballë Market Abrija.">
+<link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,75..125,400..900;1,75..125,800&display=swap" rel="stylesheet">
+<style>
+:root{--k:#000;--p:#121214;--o:#ff9614;--w:#fff;--g:#a9a9b0;--r:#e01b24}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--k);color:var(--w);font:16px/1.6 Saira,system-ui,sans-serif}
+a{color:inherit}img{max-width:100%}
+section,header,footer{max-width:1100px;margin:auto;padding:56px 20px}
+h1{font-size:clamp(2.6rem,9vw,6rem);line-height:.95;font-style:italic;font-weight:850;font-stretch:115%}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:24px;font-style:italic}
+header{min-height:90vh;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:32px}
+header img{width:100%;border-radius:50%;box-shadow:0 0 0 3px var(--o),0 0 90px #ff961455}
+header p{color:var(--g);margin:20px 0;font-size:1.15rem}
+.btn{display:inline-block;background:var(--o);color:#000;border:0;padding:12px 22px;font:700 1rem Saira,sans-serif;text-decoration:none;cursor:pointer;transform:skew(-8deg)}
+.btn.alt{background:transparent;color:var(--w);box-shadow:inset 0 0 0 2px var(--o)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.road{height:6px;background:repeating-linear-gradient(90deg,var(--o) 0 50px,transparent 50px 90px)}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 32px}
+li{border-bottom:1px solid #333;padding:14px 0;font-size:1.15rem}
+.fleet{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.car{background:var(--p);position:relative;border-bottom:4px solid var(--o)}
+.car .ph{aspect-ratio:4/3;background:#1c1c20;overflow:hidden}.car .ph img{width:100%;height:100%;object-fit:cover}
+.car div.t{padding:16px}.price{color:var(--o);font-size:1.5rem;font-weight:800}
+.car.res{border-color:var(--r)}.car.res .ph img{filter:grayscale(1) brightness(.5)}
+.tag{position:absolute;top:26%;left:0;right:0;background:var(--r);text-align:center;font-weight:900;font-size:1.5rem;padding:8px;transform:rotate(-6deg)}
+iframe{width:100%;height:320px;border:0;margin-top:24px}
+footer{text-align:center;color:var(--g)}
+#gear{width:64px;height:64px;border-radius:50%;border:2px solid var(--o);padding:0;overflow:hidden;cursor:pointer;background:none;margin:16px auto;display:block}
+dialog{background:var(--p);color:var(--w);border:2px solid var(--o);width:min(640px,94vw);padding:20px;max-height:90vh}
+dialog::backdrop{background:#000c}
+input,select{width:100%;background:#000;color:var(--w);border:1px solid #444;padding:10px;font:inherit;margin:4px 0}
+fieldset{border:1px solid #444;padding:12px;margin:12px 0}
+:focus-visible{outline:3px solid var(--w);outline-offset:2px}
+/* hapja: porta e garazhit */
+#intro{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:repeating-linear-gradient(#19191c 0 34px,#000 34px 38px);border-bottom:8px solid var(--o);animation:lift 1s 1.9s cubic-bezier(.7,0,.3,1) forwards;cursor:pointer}
+#intro img{width:min(260px,60vw);border-radius:50%;animation:drive 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drive{from{transform:translateX(-90vw) rotate(-360deg)}}
+@keyframes lift{to{transform:translateY(-110%);visibility:hidden}}
+@media(max-width:700px){header{grid-template-columns:1fr}header img{order:-1;max-width:240px;margin:auto}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+</head>
+<body>
+<div id="intro" onclick="this.remove()"><img src="logo.jpg" alt=""></div>
+<header>
+  <div><h1>AUTO RENT ABRIJA</h1>
+    <p>Makina me qera dhe taxi në Qerret, Kavajë. Rent a car, take a trip.</p>
+    <div class="row"><a class="btn" href="#flota">Shiko flotën</a><a class="btn alt wa">Shkruaj në WhatsApp</a></div></div>
+  <img src="logo.jpg" alt="Logo Abrija Rental">
+</header>
+<div class="road"></div>
+<section><h2>Pse të zgjidhni ne</h2>
+  <ul><li>Siguri, cilësi, besueshmëri</li><li>Makina me qera dhe taxi</li><li>Dorëzime në aeroport 🛫</li><li>Ture turistike</li><li>Apartamente me qera</li><li>Na kontaktoni me DM, telefon ose email</li></ul>
+</section>
+<section id="flota"><h2>Flota jonë</h2><div class="fleet" id="fleet"></div></section>
+<div class="road"></div>
+<section id="kontakt"><h2>Kontakt</h2>
+  <p id="info"></p>
+  <div class="row" style="margin-top:16px"><a class="btn wa">WhatsApp</a><a class="btn alt" id="call">Telefono</a><a class="btn alt" id="mail">Email</a><a class="btn alt" id="tt" target="_blank" rel="noopener">TikTok</a></div>
+  <iframe id="map" title="Harta" loading="lazy"></iframe>
+</section>
+<footer><p>© Auto Rent Abrija</p><button id="gear" aria-label="Hyr si admin"><img src="logo.jpg" alt=""></button><p>by Amtech.al</p></footer>
+<dialog id="dlg"></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const DEF={phone:"+355 69 28 66 523",email:"",tiktok:"travelli03",address:"Qerret, Kavajë, përballë Market Abrija",map:"Market Abrija Qerret Kavajë"};
+let data={cars:[],settings:{...DEF}},code="",loaded=false;
+const wa=t=>"https://wa.me/"+data.settings.phone.replace(/\D/g,"")+(t?"?text="+encodeURIComponent(t):"");
+function render(){
+  const s=data.settings;
+  $("fleet").innerHTML=data.cars.map(c=>`<article class="car${c.res?" res":""}"><div class="ph">${c.img?`<img src="/api?img=${esc(c.img)}" alt="${esc(c.name)}" loading="lazy">`:""}</div>${c.res?'<div class="tag">E REZERVUAR</div>':""}<div class="t"><h3>${esc(c.name)}</h3><p>Motori: ${esc(c.engine)}</p><p class="price">${esc(c.price)} € / ditë</p>${c.res?"":`<a class="btn" target="_blank" rel="noopener" href="${wa("Përshëndetje, dua të rezervoj: "+c.name)}">Rezervo</a>`}</div></article>`).join("")||"<p>Makinat shtohen së shpejti. Na shkruani në WhatsApp për disponueshmërinë.</p>";
+  document.querySelectorAll(".wa").forEach(a=>{a.href=wa();a.target="_blank"});
+  $("info").textContent=`📍 ${s.address}  📱 ${s.phone}`;
+  $("call").href="tel:"+s.phone.replace(/\s/g,"");
+  $("mail").href="mailto:"+s.email;$("mail").hidden=!s.email;
+  $("tt").href="https://www.tiktok.com/@"+encodeURIComponent(s.tiktok);
+  const m="https://maps.google.com/maps?output=embed&q="+encodeURIComponent(s.map);
+  if($("map").src!==m)$("map").src=m;
+}
+async function load(){
+  try{const r=await fetch("/api");if(!r.ok)throw 0;const d=await r.json();data={cars:d.cars||[],settings:{...DEF,...d.settings}};loaded=true}catch{}
+  render();
+}
+async function api(body){
+  const r=await fetch("/api",{method:"POST",body:JSON.stringify({code,...body})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||"Ndodhi një gabim. Provo përsëri.");
+  return d;
+}
+function shrink(file){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1400/i.width),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL("image/jpeg",.82).split(",")[1])};i.onerror=()=>no(new Error("Kjo foto nuk hapet. Përdor JPG ose PNG."));i.src=URL.createObjectURL(file)})}
+const dlg=$("dlg");
+const close='<button type="button" class="btn alt" onclick="dlg.close()">Mbyll</button>';
+function login(){
+  dlg.innerHTML=`<form><h3>Hyrja e adminit</h3><input type="password" id="pw" placeholder="Kodi" required><p id="msg"></p><div class="row"><button class="btn">Hyr</button>${close}</div></form>`;
+  dlg.firstChild.onsubmit=async e=>{e.preventDefault();code=$("pw").value;try{await api({action:"login"});await load();if(!loaded)throw new Error("Të dhënat nuk u ngarkuan. Provo përsëri.");panel()}catch(x){code="";$("msg").textContent=x.message}};
+  dlg.showModal();
+}
+const F={phone:"Telefoni / WhatsApp",email:"Email",tiktok:"TikTok (pa @)",address:"Adresa",map:"Kërkimi në hartë"};
+const carBox=(c={})=>`<fieldset data-img="${esc(c.img||"")}"><input class="n" placeholder="Emri i makinës" value="${esc(c.name)}"><input class="e" placeholder="Motori (p.sh. 2.0 naftë)" value="${esc(c.engine)}"><input class="c" type="number" placeholder="Çmimi € / ditë" value="${esc(c.price)}"><select class="r"><option value="">E lirë</option><option value="1"${c.res?" selected":""}>E rezervuar</option></select><label>Foto<input class="f" type="file" accept="image/*"></label><button type="button" class="btn alt" onclick="this.parentNode.remove()">Fshi makinën</button></fieldset>`;
+function panel(){
+  dlg.innerHTML=`<form><h3>Paneli i adminit</h3><div id="cars">${data.cars.map(carBox).join("")}</div><button type="button" class="btn alt" id="add">Shto makinë</button><fieldset><legend>Kontaktet</legend>${Object.entries(F).map(([k,l])=>`<label>${l}<input id="s_${k}" value="${esc(data.settings[k])}"></label>`).join("")}</fieldset><p id="msg" role="status"></p><div class="row"><button class="btn" id="save">Ruaj ndryshimet</button>${close}</div></form>`;
+  $("add").onclick=()=>$("cars").insertAdjacentHTML("beforeend",carBox());
+  dlg.firstChild.onsubmit=async e=>{e.preventDefault();$("save").disabled=true;$("msg").textContent="Po ruhet...";
+    try{const cars=[];
+      for(const b of $("cars").children){const q=s=>b.querySelector(s);
+        if(q(".f").files[0]){b.dataset.img=(await api({action:"upload",image:await shrink(q(".f").files[0])})).id;q(".f").value=""}
+        cars.push({img:b.dataset.img,name:q(".n").value,engine:q(".e").value,price:q(".c").value,res:!!q(".r").value})}
+      const settings={};for(const k in F)settings[k]=$("s_"+k).value.trim();
+      await api({action:"save",data:{cars,settings}});data={cars,settings};render();$("msg").textContent="U ruajt.";
+    }catch(x){$("msg").textContent=x.message}
+    $("save").disabled=false};
+}
+$("gear").onclick=()=>{if(code)panel(),dlg.showModal();else login()};
+render();load();
+</script>
+</body>
+</html>
